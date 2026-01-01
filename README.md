@@ -1,138 +1,45 @@
 # 🎣 Balıkçı
 
-Öğrencilere yazılım geliştirme konseptlerini **öğreten** (kod yazmayan) AI asistan. Balık vermek yerine balık tutmayı öğretir.
+Yazılım öğrenen öğrencilere kod yazmak yerine **mantık ve algoritma kurmayı** öğreten bir yapay zeka mentörü. Projenin temel felsefesi "balık vermek değil, balık tutmayı öğretmek" üzerine kurulu.
 
-## 🎯 Proje Amacı
+## 🎯 Amacımız
 
-Bu AI asistan, öğrencilere:
-- ❌ **Direkt kod YAZMAZ** - Mantığı öğretir
-- ❌ **Hazır çözüm VERMEZ** - Düşünmeyi öğretir
-- ✅ **Algoritma mantığını** adım adım açıklar
-- ✅ **Sokratik yöntemle** sorular sorarak öğretir
-- ✅ **Sadece yazılım konularında** yardım eder
+Geleneksel LLM'ler (ChatGPT vb.) öğrencilere direkt çalışan kodlar vererek onların problem çözme yeteneklerini köreltiyor. **Balıkçı**, öğrencinin sorduğu soruya karşılık direkt kod bloğu paylaşmayı teknik olarak reddeder; bunun yerine adım adım mantığı anlatır, ipuçları verir ve öğrenciyi çözüme kendisinin ulaşması için yönlendirir.
 
-**Amaç**: Bağımlı değil, **bağımsız geliştiriciler** yetiştirmek.
+## 🛠️ Teknolojiler
 
-## ✨ Özellikler
+- **Next.js 14**: Modern ve performanslı bir frontend mimarisi.
+- **Tailwind CSS**: Hızlı ve temiz UI geliştirme.
+- **OpenRouter API**: Farklı modeller arasında geçiş yapabilme esnekliği.
+- **Mistral Devstral**: Yazılımsal mantığa odaklanmış açık kaynaklı model.
+- **TypeScript**: Tip güvenliği ve ölçeklenebilir kod yapısı.
 
-- 🎨 **GitHub Dark Tema**: Profesyonel, göz yormayan tasarım
-- 🤖 **Akıllı AI**: Mistral Devstral (yazılım odaklı model)
-- 💾 **Yerel Depolama**: Sohbet geçmişi tarayıcıda saklanır
-- 📱 **Responsive**: Mobil ve masaüstü uyumlu
-- ⚡ **Typing Animasyonu**: ChatGPT benzeri yazma efekti
-- 🎯 **Eğitim Odaklı**: Öğretmen yaklaşımı, kod yazma yok
+## 🚀 Önemli Özellikler
 
-## 🚀 Kurulum
+- **Programatik Kod Engelleyici (Guardrails)**: AI bir kod bloğu (```) yazmaya çalıştığı anda sistem akışı keserek uyarı verir.
+- **Hafıza Yönetimi**: Konuşma maliyetini ve performansını korumak için sadece son 10 mesaj hafızada tutulur.
+- **Local Storage**: Sohbet geçmişi tarayıcıda saklanır, veriler sunucuya gönderilmez.
+- **Context Preservation**: System prompt ile asistanın mentör kimliği sürekli korunur.
 
-1. **Bağımlılıkları yükleyin:**
+## 💡 Kurulum
+
+1. Bağımlılıkları yükleyin:
    ```bash
    npm install
    ```
 
-2. **Geliştirme sunucusunu başlatın:**
+2. `.env` dosyasını oluşturup API anahtarınızı ekleyin:
+   ```env
+   NEXT_PUBLIC_OPENROUTER_API_KEY=your_api_key_here
+   ```
+
+3. Geliştirme sunucusunu başlatın:
    ```bash
    npm run dev
    ```
 
-3. **Tarayıcıda açın:**
-   ```
-   http://localhost:3000
-   ```
+## 🤝 Katkısı ve Gelecek
 
-## 🔑 API Key Ayarlama
+Bu proje, kodlama eğitiminde ezberci yapıyı kırmaya yardımcı olur. Okullarda veya online kurslarda öğrencilerin kendi algoritmalarını kurmalarını teşvik eden bir yardımcı asistan olarak kullanılabilir.
 
-Uygulamayı kullanmak için bir OpenRouter API anahtarına ihtiyacınız var:
-
-1. **API Key Alın:**
-   - [OpenRouter](https://openrouter.ai/keys) üzerinden hesap oluşturun
-   - API anahtarınızı oluşturun ve kopyalayın
-
-2. **Environment Variable Ekleyin:**
-   ```bash
-   # .env.local dosyasını düzenleyin
-   NEXT_PUBLIC_OPENROUTER_API_KEY=sk-or-v1-ASIL-ANAHTARINIZ-BURAYA
-   ```
-
-3. **Uygulamayı Başlatın:**
-   ```bash
-   npm run dev
-   ```
-
-## 📁 Proje Yapısı
-
-```
-balikci/
-├── app/
-│   ├── layout.tsx       # Ana layout
-│   ├── page.tsx         # Chat sayfası
-│   └── globals.css      # Global stiller
-├── tailwind.config.js   # Tailwind yapılandırması
-├── next.config.js       # Next.js yapılandırması
-└── package.json         # Bağımlılıklar
-```
-
-## 🛠️ Teknolojiler
-
-- **Framework**: Next.js 14
-- **Styling**: TailwindCSS
-- **Language**: TypeScript
-- **AI Model**: Mistral Devstral Small 2505 Free (OpenRouter API)
-- **Font**: Inter
-
-## 📝 Kullanım
-
-### ✅ Sorabileceklerin:
-- "Bubble sort nasıl çalışır?" → Mantık anlatılır
-- "Recursion nedir?" → Kavram açıklanır
-- "Binary search'ü nasıl düşünmeliyim?" → Adım adım yol gösterilir
-
-### ❌ Soramazsınız:
-- "Bana bubble sort kodu yaz" → REDDEDİLİR
-- "Şu ödevi yap" → REDDEDİLİR
-- "Hayat tavsiyeleri" → REDDEDİLİR
-
-### 💡 AI'nin Yaklaşımı:
-1. Soru sorarak düşündürür
-2. Gerçek hayat örnekleri verir
-3. Adım adım mantık oluşturur
-4. Sen yazmaya cesaretlendirilirsin
-
-## 🤝 Katkıda Bulunma
-
-Bu proje eğitim amaçlıdır. Geliştirme önerileri için issue açabilirsiniz.
-
-## 📄 Lisans
-
-MIT License - Kişisel ve ticari kullanım için özgürsünüz.
-
----
-
-**Not**: Bu uygulama **eğitim amaçlıdır**. AI asistanı öğrencilere **düşünmeyi öğretir**, hazır çözüm vermez. Amacı bağımsız problem çözebilen geliştiriciler yetiştirmektir.
-
-## 🎓 Eğitim Yaklaşımı
-
-AI asistanı şu prensiplerle çalışır:
-
-### Sokratik Yöntem
-Direkt cevap yerine sorular sorar:
-- ❓ "Bu problemde önce hangi adımı atmalısın?"
-- ❓ "Bu veri yapısının avantajı ne olabilir?"
-- ❓ "Peki bu durumda ne olur?"
-
-### Adım Adım Öğretim
-Karmaşık konuları parçalara böler:
-1. Temel kavramı açıklar
-2. Gerçek hayattan örnek verir
-3. Mantık zinciri kurar
-4. Senin denemen için cesaretlendirir
-
-### Kod Yazmama Politikası
-- ✅ Algoritma mantığı açıklanır
-- ✅ Pseudo-kod mantığı anlatılır
-- ❌ Çalışan kod yazılmaz
-- ❌ Direkt çözüm verilmez
-
----
-
-**Motto**: "Balık vermek değil, balık tutmayı öğretmek!" 🎣
-
+Geliştirici: [Çaça](mailto:caglarokuducu@gmail.com)
